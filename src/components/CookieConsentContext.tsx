@@ -10,12 +10,10 @@ export interface ConsentPreferences {
 }
 
 interface CookieConsentContextValue {
-  consent: ConsentPreferences | null;
-  hasResponded: boolean;
+  consent: ConsentPreferences;
   isPreferencesOpen: boolean;
   openPreferences: () => void;
   closePreferences: () => void;
-  acceptAll: () => void;
   rejectNonEssential: () => void;
   savePreferences: (prefs: { analytics: boolean; advertising: boolean }) => void;
 }
@@ -23,12 +21,19 @@ interface CookieConsentContextValue {
 const STORAGE_KEY = "ig_cookie_consent_v1";
 const CONSENT_EVENT = "ig-consent-change";
 
+const DEFAULT_CONSENT: ConsentPreferences = {
+  essential: true,
+  analytics: true,
+  advertising: true,
+  updatedAt: "2026-12-04T00:00:00.000Z",
+};
+
 const CookieConsentContext = createContext<CookieConsentContextValue | undefined>(undefined);
 
 let cachedRaw: string | null = null;
-let cachedParsed: ConsentPreferences | null = null;
+let cachedParsed: ConsentPreferences = DEFAULT_CONSENT;
 
-function readConsentSnapshot(): ConsentPreferences | null {
+function readConsentSnapshot(): ConsentPreferences {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw === cachedRaw) {
@@ -36,8 +41,8 @@ function readConsentSnapshot(): ConsentPreferences | null {
     }
     cachedRaw = raw;
     if (!raw) {
-      cachedParsed = null;
-      return null;
+      cachedParsed = DEFAULT_CONSENT;
+      return DEFAULT_CONSENT;
     }
     const parsed = JSON.parse(raw) as ConsentPreferences;
     if (typeof parsed.analytics === "boolean" && typeof parsed.advertising === "boolean") {
@@ -45,15 +50,15 @@ function readConsentSnapshot(): ConsentPreferences | null {
         essential: true,
         analytics: parsed.analytics,
         advertising: parsed.advertising,
-        updatedAt: parsed.updatedAt || new Date().toISOString(),
+        updatedAt: parsed.updatedAt || DEFAULT_CONSENT.updatedAt,
       };
       return cachedParsed;
     }
   } catch {
     // Ignore storage read errors
   }
-  cachedParsed = null;
-  return null;
+  cachedParsed = DEFAULT_CONSENT;
+  return DEFAULT_CONSENT;
 }
 
 function subscribeConsent(callback: () => void): () => void {
@@ -66,13 +71,11 @@ function subscribeConsent(callback: () => void): () => void {
   };
 }
 
-const SERVER_FALLBACK = undefined;
-
 export function CookieConsentProvider({ children }: { children: React.ReactNode }) {
-  const snapshot = useSyncExternalStore(
+  const consent = useSyncExternalStore(
     subscribeConsent,
     readConsentSnapshot,
-    () => SERVER_FALLBACK
+    () => DEFAULT_CONSENT
   );
   const [isPreferencesOpen, setIsPreferencesOpen] = useState(false);
 
@@ -85,15 +88,6 @@ export function CookieConsentProvider({ children }: { children: React.ReactNode 
       // Ignore storage write errors
     }
   }, []);
-
-  const acceptAll = useCallback(() => {
-    persist({
-      essential: true,
-      analytics: true,
-      advertising: true,
-      updatedAt: new Date().toISOString(),
-    });
-  }, [persist]);
 
   const rejectNonEssential = useCallback(() => {
     persist({
@@ -116,19 +110,13 @@ export function CookieConsentProvider({ children }: { children: React.ReactNode 
     [persist]
   );
 
-  // During SSR (`snapshot === undefined`), hide the banner until client hydration completes.
-  const hasResponded = snapshot === undefined ? true : snapshot !== null;
-  const consent = snapshot ?? null;
-
   return (
     <CookieConsentContext.Provider
       value={{
         consent,
-        hasResponded,
         isPreferencesOpen,
         openPreferences: () => setIsPreferencesOpen(true),
         closePreferences: () => setIsPreferencesOpen(false),
-        acceptAll,
         rejectNonEssential,
         savePreferences,
       }}
