@@ -76,6 +76,14 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${plusJakartaSans.variable} h-full antialiased`}>
+      <head>
+        <script
+          src="https://quge5.com/88/tag.min.js"
+          data-zone="320601"
+          async
+          data-cfasync="false"
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-white text-[#1e242b]">
         <JsonLd data={organizationJsonLd} />
         <CookieConsentProvider>
