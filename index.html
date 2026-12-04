@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsuranceGuide — Independent Insurance Education &amp; Policy Guides</title>
+  <meta name="description" content="Explore straightforward guides, helpful insights and practical information to better understand health, life, car, home, travel, and business insurance." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="InsuranceGuide — Make Smarter Insurance Decisions" />
+  <meta property="og:description" content="Independent international insurance education covering policy structures, deductibles, exclusions, and global coverage principles." />
+  <meta property="og:image" content="/images/hero-editorial.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="InsuranceGuide — Independent Insurance Education" />
+  <meta name="twitter:description" content="Explore straightforward guides and practical insights to better understand insurance." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "InsuranceGuide",
+    "description": "Independent international publication dedicated to explaining insurance policies, exclusions, and coverage principles in plain language."
+  }
+  </script>
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-ivory: #faf8f5;
+      --bg-ivory-muted: #f3efe8;
+      --navy: #0f2442;
+      --navy-light: #1b365d;
+      --accent: #2b6cb0;
+      --accent-soft: #eaf2fb;
+      --text: #1e242b;
+      --muted: #525d6b;
+      --border: #e5e0d8;
+      --radius: 12px;
+      --max-w: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg-white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-btn {
+      display: none;
+      background: var(--bg-ivory);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-ivory);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 0 56px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 580px;
+    }
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      max-width: 540px;
+      background: #fff;
+      border: 1px solid #d1cdc4;
+      border-radius: 10px;
+      padding: 6px;
+      margin-bottom: 20px;
+    }
+    .search-bar input {
+      flex: 1;
+      border: 0;
+      outline: none;
+      padding: 8px 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+      min-width: 0;
+    }
+    .search-bar button {
+      background: var(--navy);
+      color: #fff;
+      border: 0;
+      border-radius: 7px;
+      padding: 9px 18px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .search-bar button:hover { background: var(--navy-light); }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pill:hover { border-color: var(--navy); background: var(--accent-soft); }
+    .hero-img-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 24px rgba(15, 36, 66, 0.08);
+      aspect-ratio: 16 / 10;
+      background: var(--bg-ivory-muted);
+    }
+    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Reserved Ad Containers (CLS-safe) */
+    .ad-wrap {
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ad-box {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-ivory);
+      border: 1px dashed #d3ccc0;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 16px;
+      overflow: hidden;
+    }
+    .ad-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+    .ad-meta { font-size: 0.78rem; color: var(--muted); }
+    .ad-728x90 { max-width: 728px; min-height: 90px; }
+    .ad-468x60 { max-width: 468px; min-height: 60px; }
+    .ad-320x50 { max-width: 320px; min-height: 50px; }
+    .ad-300x250 { max-width: 300px; min-height: 250px; }
+    .ad-160x600 { width: 160px; min-height: 600px; }
+    .ad-160x300 { width: 160px; min-height: 300px; }
+    .ad-native { width: 100%; min-height: 220px; border-style: solid; border-color: var(--border); }
+
+    .desktop-only { display: flex; }
+    .mobile-only { display: none; }
+
+    /* Sections */
+    .section { padding: 48px 0; }
+    .section-ivory { background: var(--bg-ivory); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { margin-bottom: 28px; }
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .section-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+    .section-sub { margin: 0; color: var(--muted); max-width: 680px; }
+
+    /* Category Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-img { aspect-ratio: 16 / 9; background: var(--bg-ivory-muted); overflow: hidden; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--accent-soft);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--navy); line-height: 1.35; }
+    .card p { margin: 0 0 12px; font-size: 0.9rem; color: var(--muted); flex: 1; }
+    .card ul { margin: 0; padding-left: 18px; font-size: 0.84rem; color: #374151; }
+    .card li { margin-bottom: 4px; }
+
+    /* Main + Sidebar Layout */
+    .content-sidebar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 32px;
+      align-items: start;
+    }
+    .sidebar-col {
+      position: sticky;
+      top: 84px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* Filter Buttons & Guides List */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .filter-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .guide-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 20px;
+    }
+    .guide-meta {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .guide-item h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--navy); }
+    .guide-item p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* Pillars */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .pillar h3 { margin: 0 0 8px; font-size: 1rem; color: var(--navy); }
+    .pillar p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    /* Disclosures Accordion */
+    .legal-grid { display: grid; gap: 10px; max-width: 900px; }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      padding: 14px 18px;
+    }
+    summary {
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      font-size: 0.96rem;
+    }
+    details p { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: #e2e8f0;
+      padding: 40px 0 28px;
+      font-size: 0.85rem;
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+    .footer-nav a:hover { color: #fff; text-decoration: underline; }
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .content-sidebar { grid-template-columns: 1fr; }
+      .sidebar-col { display: none; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        padding: 16px 20px;
+        gap: 12px;
+      }
+      .menu-btn { display: inline-block; }
+      .grid-3, .guide-grid, .grid-4 { grid-template-columns: 1fr; }
+      .desktop-only { display: none; }
+      .mobile-only { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">IG</span>
+        <span>InsuranceGuide</span>
+      </a>
+      <nav aria-label="Primary navigation" class="nav-links" id="primary-nav">
+        <a href="#categories">Categories</a>
+        <a href="#guides">Guides</a>
+        <a href="#why-insurance">Basics</a>
+        <a href="#disclosures">About &amp; Disclosures</a>
+      </nav>
+      <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Independent International Publication</span>
+          <h1>Make Smarter Insurance Decisions.</h1>
+          <p>
+            Explore straightforward guides, helpful insights and practical information to better
+            understand insurance and protect what matters.
+          </p>
+          <form class="search-bar" id="guide-search-form" role="search">
+            <label for="guide-search-input" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search guides</label>
+            <input id="guide-search-input" type="search" placeholder="Filter guides (e.g., deductible, term life, travel)..." />
+            <button type="submit">Find Guides</button>
+          </form>
+          <div class="pill-row">
+            <a class="pill" href="#categories">Health Insurance</a>
+            <a class="pill" href="#categories">Life Insurance</a>
+            <a class="pill" href="#categories">Car Insurance</a>
+            <a class="pill" href="#categories">Home Insurance</a>
+            <a class="pill" href="#categories">Travel Insurance</a>
+            <a class="pill" href="#categories">Business Insurance</a>
+          </div>
+        </div>
+        <div class="hero-img-wrap">
+          <img src="/images/hero-editorial.jpg" alt="Reader reviewing insurance and financial planning documents in a sunlit study" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Ad Placement 1: Top Leaderboard (728x90 Desktop / 320x50 Mobile) -->
+    <div class="container ad-wrap">
+      <div class="ad-box ad-728x90 desktop-only" data-ad-slot="top-leaderboard-728x90">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-meta">Desktop Leaderboard Placement (728 &times; 90)</span>
+      </div>
+      <div class="ad-box ad-320x50 mobile-only" data-ad-slot="top-mobile-320x50">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-meta">Mobile Banner Placement (320 &times; 50)</span>
+      </div>
+    </div>
+
+    <!-- Categories Section -->
+    <section id="categories" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Coverage Areas</div>
+          <h2 class="section-title">Core Insurance Categories</h2>
+          <p class="section-sub">
+            Currency-neutral explanations of how major insurance lines work, what they cover, and common exclusions across international markets.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-img">
+              <img src="/images/cat-health.jpg" alt="Doctor and patient having a calm medical consultation" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Health Insurance</span>
+              <h3>Medical &amp; Hospital Protection</h3>
+              <p>Spreads unpredictable hospitalization, surgical, and outpatient expenses through risk pooling and provider networks.</p>
+              <ul>
+                <li>Key terms: Deductible, copayment, coinsurance</li>
+                <li>Watch for: Waiting periods &amp; room sub-limits</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img">
+              <img src="/images/cat-life.jpg" alt="Multi-generational family walking in a sunlit park" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Life Insurance</span>
+              <h3>Term &amp; Whole Life Basics</h3>
+              <p>Provides a lump-sum or structured death benefit to named beneficiaries if the insured passes away while covered.</p>
+              <ul>
+                <li>Term life: Pure protection for 10–30 years</li>
+                <li>Whole life: Lifelong cover with cash value</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img">
+              <img src="/images/cat-car.jpg" alt="Modern sedan driving on a coastal highway" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Car Insurance</span>
+              <h3>Third-Party &amp; Comprehensive</h3>
+              <p>Balances mandatory third-party injury/property liability with own-damage protection for collisions, theft, and weather.</p>
+              <ul>
+                <li>Pricing: Driver record, vehicle model, location</li>
+                <li>Excess / deductible lowers annual premiums</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img">
+              <img src="/images/cat-home.jpg" alt="Modern residential home exterior in warm daylight" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Home Insurance</span>
+              <h3>Buildings, Contents &amp; Liability</h3>
+              <p>Protects residential rebuild value, household belongings, temporary housing, and visitor injury liability.</p>
+              <ul>
+                <li>Insure rebuild cost, not land market value</li>
+                <li>Flood &amp; earthquake often require separate cover</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img">
+              <img src="/images/cat-travel.jpg" alt="Carry-on suitcase and passport beside an airport window" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Travel Insurance</span>
+              <h3>Medical &amp; Trip Cancellation</h3>
+              <p>Covers emergency medical treatment abroad, medical evacuation, and pre-paid non-refundable trip cancellations.</p>
+              <ul>
+                <li>Domestic plans rarely cover overseas care</li>
+                <li>Declare pre-existing conditions before departure</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img">
+              <img src="/images/cat-business.jpg" alt="Founders reviewing operational plans at an office table" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Business Insurance</span>
+              <h3>Commercial Liability &amp; Property</h3>
+              <p>Helps businesses manage third-party injury claims, professional errors, property loss, and statutory employee cover.</p>
+              <ul>
+                <li>General liability vs. professional indemnity</li>
+                <li>Personal home policies exclude business risk</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ad Placement 2: Mid Banner (468x60) & Native Section -->
+    <div class="container ad-wrap" style="gap: 20px;">
+      <div class="ad-box ad-468x60 desktop-only" data-ad-slot="mid-banner-468x60">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-meta">Standard Banner Placement (468 &times; 60)</span>
+      </div>
+      <div class="ad-box ad-native" data-ad-slot="native-sponsored">
+        <span class="ad-label">Sponsored Content</span>
+        <span class="ad-meta">Dedicated Responsive Native Advertisement Container</span>
+      </div>
+    </div>
+
+    <!-- Guides + Desktop Sidebar Ad Column -->
+    <section id="guides" class="section section-ivory">
+      <div class="container content-sidebar">
+        <div>
+          <div class="section-head">
+            <div class="section-kicker">Editorial Library</div>
+            <h2 class="section-title">Essential Insurance Guides</h2>
+            <p class="section-sub">
+              Clear, concise reference guides covering key policy mechanics across global markets.
+            </p>
+          </div>
+
+          <div class="filter-row" role="group" aria-label="Filter guides by category">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="health">Health</button>
+            <button type="button" class="filter-btn" data-filter="life">Life</button>
+            <button type="button" class="filter-btn" data-filter="car">Car</button>
+            <button type="button" class="filter-btn" data-filter="home">Home</button>
+            <button type="button" class="filter-btn" data-filter="travel">Travel</button>
+            <button type="button" class="filter-btn" data-filter="business">Business</button>
+          </div>
+
+          <div class="guide-grid" id="guides-list">
+            <article class="guide-item" data-cat="health">
+              <div class="guide-meta">Health &middot; Global</div>
+              <h3>How Deductibles, Copayments &amp; Coinsurance Work</h3>
+              <p>A deductible is paid first before cost-sharing begins; copayments are flat per-visit fees; coinsurance splits remaining eligible bills by percentage.</p>
+            </article>
+            <article class="guide-item" data-cat="health">
+              <div class="guide-meta">Health &middot; Global</div>
+              <h3>Understanding Health Insurance Exclusions</h3>
+              <p>Policies distinguish between temporary waiting periods (initial and pre-existing windows) and permanent exclusions such as elective cosmetic care.</p>
+            </article>
+            <article class="guide-item" data-cat="life">
+              <div class="guide-meta">Life &middot; Global</div>
+              <h3>Term Life vs. Whole Life Insurance</h3>
+              <p>Term life delivers pure death-benefit protection for a fixed period at lower cost; whole life adds lifelong duration and an internal cash value account.</p>
+            </article>
+            <article class="guide-item" data-cat="life">
+              <div class="guide-meta">Life &middot; Global</div>
+              <h3>Naming Primary &amp; Contingent Beneficiaries</h3>
+              <p>Keep primary and contingent beneficiary percentages updated after major life events so policy payouts are not delayed.</p>
+            </article>
+            <article class="guide-item" data-cat="car">
+              <div class="guide-meta">Car &middot; Global</div>
+              <h3>Comprehensive vs. Third-Party Motor Cover</h3>
+              <p>Third-party satisfies legal minimums for injury or damage to others; comprehensive adds collision, theft, fire, and storm cover for your own car.</p>
+            </article>
+            <article class="guide-item" data-cat="car">
+              <div class="guide-meta">Car &middot; Global</div>
+              <h3>Factors That Affect Car Insurance Premiums</h3>
+              <p>Rates reflect driver age, claims history, no-claim bonuses, repair sensor costs, annual mileage, and overnight parking location.</p>
+            </article>
+            <article class="guide-item" data-cat="home">
+              <div class="guide-meta">Home &middot; Global</div>
+              <h3>Replacement Cost vs. Actual Cash Value</h3>
+              <p>Replacement cost pays to rebuild or replace at current prices; actual cash value deducts depreciation for age and wear.</p>
+            </article>
+            <article class="guide-item" data-cat="home">
+              <div class="guide-meta">Home &middot; Global</div>
+              <h3>Common Home Insurance Exclusions</h3>
+              <p>Standard residential policies exclude gradual wear and tear, deferred maintenance, pest damage, and often require separate flood or quake riders.</p>
+            </article>
+            <article class="guide-item" data-cat="travel">
+              <div class="guide-meta">Travel &middot; Global</div>
+              <h3>Why Travel Medical Coverage Matters</h3>
+              <p>Domestic health systems rarely cover emergency hospital care or medical evacuation abroad; check pre-existing stability rules before departure.</p>
+            </article>
+            <article class="guide-item" data-cat="travel">
+              <div class="guide-meta">Travel &middot; Global</div>
+              <h3>Trip Cancellation Insurance Explained</h3>
+              <p>Reimburses non-refundable bookings for named perils like sudden illness or severe weather, whereas changing your mind requires CFAR upgrades.</p>
+            </article>
+            <article class="guide-item" data-cat="business">
+              <div class="guide-meta">Business &middot; Global</div>
+              <h3>General Liability vs. Professional Indemnity</h3>
+              <p>General liability covers physical injury and property damage on premises or job sites; professional indemnity covers financial loss from advice errors.</p>
+            </article>
+            <article class="guide-item" data-cat="business">
+              <div class="guide-meta">Business &middot; Global</div>
+              <h3>Why Small Businesses Carry Commercial Cover</h3>
+              <p>Protects working capital from lawsuits or fire, satisfies client contract certificates, and meets statutory employer obligations.</p>
+            </article>
+          </div>
+
+          <!-- Ad Placement 3: In-Content Medium Rectangle (300x250) -->
+          <div class="ad-wrap" style="padding-top: 28px; padding-bottom: 0;">
+            <div class="ad-box ad-300x250" data-ad-slot="in-content-300x250">
+              <span class="ad-label">Advertisement</span>
+              <span class="ad-meta">Medium Rectangle (300 &times; 250)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Sidebar Ad Column (160x600 & 160x300) -->
+        <aside class="sidebar-col" aria-label="Sidebar advertisements">
+          <div class="ad-box ad-160x600" data-ad-slot="sidebar-skyscraper-160x600">
+            <span class="ad-label">Advertisement</span>
+            <span class="ad-meta">Sidebar Skyscraper (160 &times; 600)</span>
+          </div>
+          <div class="ad-box ad-160x300" data-ad-slot="sidebar-unit-160x300">
+            <span class="ad-label">Advertisement</span>
+            <span class="ad-meta">Sidebar Unit (160 &times; 300)</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Why Understanding Insurance Matters -->
+    <section id="why-insurance" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Financial Literacy</div>
+          <h2 class="section-title">Why Understanding Insurance Matters</h2>
+          <p class="section-sub">
+            Policy wordings determine how financial protection works when a claim actually happens.
+          </p>
+        </div>
+        <div class="grid-4">
+          <div class="pillar">
+            <h3>Policy Limits</h3>
+            <p>Knowing annual limits and sub-limits prevents unexpected shortfalls during major claims.</p>
+          </div>
+          <div class="pillar">
+            <h3>Exclusions</h3>
+            <p>Reading exclusions early avoids surprises around waiting periods or excluded perils.</p>
+          </div>
+          <div class="pillar">
+            <h3>Cost-Sharing</h3>
+            <p>Comparing premiums against deductibles helps balance monthly budgets and emergency risk.</p>
+          </div>
+          <div class="pillar">
+            <h3>Regional Rules</h3>
+            <p>Regulations differ across the US, UK, India, Canada, and Australia—always check local terms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About, Editorial Policy & Legal Disclosures -->
+    <section id="disclosures" class="section section-ivory">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Transparency</div>
+          <h2 class="section-title">About, Editorial Standards &amp; Disclosures</h2>
+        </div>
+        <div class="legal-grid">
+          <details open>
+            <summary>About InsuranceGuide (Educational Publisher)</summary>
+            <p>
+              InsuranceGuide is an independent educational publication. We are not an insurance company,
+              brokerage, or lead-generation agency, and we do not sell, quote, or underwrite policies.
+              Content is provided for general informational purposes only.
+            </p>
+          </details>
+          <details>
+            <summary>Advertising Disclosure</summary>
+            <p>
+              To keep all educational guides free for visitors, InsuranceGuide displays clearly labeled
+              advertisements in designated slots. Advertising partners have no influence over our
+              editorial explanations.
+            </p>
+          </details>
+          <details>
+            <summary>Privacy &amp; Terms Notice</summary>
+            <p>
+              Insurance regulations and policy forms vary by country and jurisdiction. Always consult
+              your official policy schedule and a licensed professional in your region before making
+              coverage decisions. Customize these legal templates prior to commercial launch.
+            </p>
+          </details>
+          <details>
+            <summary>Editorial &amp; Corrections Contact</summary>
+            <p>
+              For editorial corrections or advertising inquiries, contact
+              editorial@insuranceguide.example.com or advertising@insuranceguide.example.com.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ad Placement 4: Bottom Banner (728x90 Desktop / 320x50 Mobile) -->
+    <div class="container ad-wrap">
+      <div class="ad-box ad-728x90 desktop-only" data-ad-slot="bottom-leaderboard-728x90">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-meta">Bottom Leaderboard Placement (728 &times; 90)</span>
+      </div>
+      <div class="ad-box ad-320x50 mobile-only" data-ad-slot="bottom-mobile-320x50">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-meta">Mobile Banner Placement (320 &times; 50)</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand" style="color:#fff;">
+          <span class="brand-mark" style="background:rgba(255,255,255,0.14);">IG</span>
+          <span>InsuranceGuide</span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#top">Home</a>
+          <a href="#categories">Categories</a>
+          <a href="#guides">Guides</a>
+          <a href="#why-insurance">Basics</a>
+          <a href="#disclosures">Disclosures</a>
+        </nav>
+      </div>
+      <p class="footer-note">
+        InsuranceGuide is an independent educational publication and does not sell, broker, or underwrite
+        insurance policies. Insurance regulations, terms, and availability differ by country.<br />
+        &copy; 2026 InsuranceGuide. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById("menu-toggle");
+      var nav = document.getElementById("primary-nav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", String(open));
+        });
+      }
+
+      var activeCat = "all";
+      var searchInput = document.getElementById("guide-search-input");
+      var searchForm = document.getElementById("guide-search-form");
+      var filterBtns = document.querySelectorAll(".filter-btn");
+      var guideItems = document.querySelectorAll("#guides-list .guide-item");
+
+      function applyFilter() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+        guideItems.forEach(function (item) {
+          var cat = item.getAttribute("data-cat");
+          var text = item.textContent.toLowerCase();
+          var catOk = activeCat === "all" || cat === activeCat;
+          var qOk = !q || text.indexOf(q) !== -1;
+          item.style.display = catOk && qOk ? "" : "none";
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          activeCat = btn.getAttribute("data-filter") || "all";
+          applyFilter();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applyFilter);
+      }
+      if (searchForm) {
+        searchForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          applyFilter();
+          var guidesSection = document.getElementById("guides");
+          if (guidesSection) guidesSection.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
