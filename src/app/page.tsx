@@ -6,8 +6,7 @@ import { categories } from "@/data/categories";
 import { getFeaturedArticles, getLatestArticles } from "@/data/articles";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { ArticleCard } from "@/components/ArticleCard";
-import { NetworkBannerAd } from "@/components/NetworkBannerAd";
-import { NativeBannerAd } from "@/components/NativeBannerAd";
+import { AdSlot } from "@/components/AdSlot";
 import { HeroSearchForm } from "@/components/HeroSearchForm";
 
 export default function HomePage() {
@@ -72,10 +71,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Homepage Banner Advertisement Below Hero (728x90 Desktop / 320x50 Mobile) */}
+      {/* Homepage Banner Advertisement Below Hero */}
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <NetworkBannerAd unitKey="unit728x90" className="hidden md:flex" />
-        <NetworkBannerAd unitKey="unit320x50" className="md:hidden" />
+        <AdSlot slotKey="homeHeroBanner" />
       </div>
 
       {/* Popular Categories */}
@@ -163,10 +161,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Mid-Content Advertising: 468x60 Banner & Native Banner Section */}
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
-        <NetworkBannerAd unitKey="unit468x60" className="hidden sm:flex" />
-        <NativeBannerAd />
+      {/* Mid-Content Advertisement */}
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <AdSlot slotKey="homeMidContent" />
       </div>
 
       {/* Why Understanding Insurance Matters */}
@@ -309,10 +306,9 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Homepage 300x250 Medium Rectangle & Mobile 320x50 Placement */}
-        <div className="mt-10">
-          <NetworkBannerAd unitKey="unit300x250" className="hidden md:flex" />
-          <NetworkBannerAd unitKey="unit320x50" className="md:hidden" />
+        {/* Mobile Responsive Ad Unit */}
+        <div className="mt-8 md:hidden">
+          <AdSlot slotKey="mobileStickyOrInline" />
         </div>
       </section>
     </div>

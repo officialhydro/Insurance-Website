@@ -3,7 +3,6 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { analyticsConfig } from "@/config/analytics";
-import { adsConfig } from "@/config/ads";
 import { CookieConsentProvider } from "@/components/CookieConsentContext";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { ConsentAwareScripts } from "@/components/ConsentAwareScripts";
@@ -74,12 +73,6 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${plusJakartaSans.variable} h-full antialiased`}>
-      <head>
-        {/* 1. Popunder Ad — placed inside <head> immediately before </head>; disabled by default */}
-        {adsConfig.network.popunder.enabled && (
-          <script async data-cfasync="false" src={adsConfig.network.popunder.src} />
-        )}
-      </head>
       <body className="min-h-full flex flex-col bg-white text-[#1e242b]">
         <JsonLd data={organizationJsonLd} />
         <CookieConsentProvider>

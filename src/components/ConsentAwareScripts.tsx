@@ -6,19 +6,11 @@ import { useCookieConsent } from "./CookieConsentContext";
 import { analyticsConfig, isGa4Configured, isGtmConfigured } from "@/config/analytics";
 import { adsConfig, isAdSenseConfigured } from "@/config/ads";
 
-/**
- * Consent-Gated Third-Party Scripts
- *
- * Strictly enforces that GA4, GTM, Google AdSense, and Social Bar scripts are ONLY loaded:
- * 1. When enabled/configured, AND
- * 2. After the visitor has explicitly consented to the relevant category.
- */
 export function ConsentAwareScripts() {
   const { consent } = useCookieConsent();
 
   const canLoadAnalytics = Boolean(consent?.analytics);
   const canLoadAds = Boolean(consent?.advertising);
-  const socialBar = adsConfig.network.socialBar;
 
   return (
     <>
@@ -56,16 +48,6 @@ export function ConsentAwareScripts() {
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsConfig.publisherId}`}
           crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
-      )}
-
-      {/* 3. Social Bar Ad — rendered immediately before closing body tag when enabled & consented */}
-      {canLoadAds && socialBar.enabled && (
-        <Script
-          id={socialBar.id}
-          data-cfasync="false"
-          src={socialBar.src}
           strategy="afterInteractive"
         />
       )}
