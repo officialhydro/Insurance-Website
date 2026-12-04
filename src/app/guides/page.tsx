@@ -2,7 +2,7 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { GuidesExplorer } from "@/components/GuidesExplorer";
-import { AdSlot } from "@/components/AdSlot";
+import { NetworkBannerAd } from "@/components/NetworkBannerAd";
 
 export const metadata: Metadata = {
   title: "Insurance Guides & Educational Library",
@@ -30,7 +30,8 @@ export default function GuidesIndexPage() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <AdSlot slotKey="categoryBanner" />
+        <NetworkBannerAd unitKey="unit728x90" className="hidden md:flex" />
+        <NetworkBannerAd unitKey="unit320x50" className="md:hidden" />
       </div>
 
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 pb-16">

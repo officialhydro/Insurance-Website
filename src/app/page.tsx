@@ -6,7 +6,8 @@ import { categories } from "@/data/categories";
 import { getFeaturedArticles, getLatestArticles } from "@/data/articles";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { ArticleCard } from "@/components/ArticleCard";
-import { AdSlot } from "@/components/AdSlot";
+import { NetworkBannerAd } from "@/components/NetworkBannerAd";
+import { NativeBannerAd } from "@/components/NativeBannerAd";
 import { HeroSearchForm } from "@/components/HeroSearchForm";
 
 export default function HomePage() {
@@ -71,9 +72,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Homepage Banner Advertisement Below Hero */}
+      {/* Homepage Banner Advertisement Below Hero (728x90 Desktop / 320x50 Mobile) */}
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <AdSlot slotKey="homeHeroBanner" />
+        <NetworkBannerAd unitKey="unit728x90" className="hidden md:flex" />
+        <NetworkBannerAd unitKey="unit320x50" className="md:hidden" />
       </div>
 
       {/* Popular Categories */}
@@ -161,9 +163,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Mid-Content Advertisement */}
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <AdSlot slotKey="homeMidContent" />
+      {/* Mid-Content Advertising: 468x60 Banner & Native Banner Section */}
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+        <NetworkBannerAd unitKey="unit468x60" className="hidden sm:flex" />
+        <NativeBannerAd />
       </div>
 
       {/* Why Understanding Insurance Matters */}
@@ -306,9 +309,10 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Mobile Responsive Ad Unit */}
-        <div className="mt-8 md:hidden">
-          <AdSlot slotKey="mobileStickyOrInline" />
+        {/* Homepage 300x250 Medium Rectangle & Mobile 320x50 Placement */}
+        <div className="mt-10">
+          <NetworkBannerAd unitKey="unit300x250" className="hidden md:flex" />
+          <NetworkBannerAd unitKey="unit320x50" className="md:hidden" />
         </div>
       </section>
     </div>

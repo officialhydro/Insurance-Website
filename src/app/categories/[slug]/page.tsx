@@ -8,7 +8,7 @@ import { getArticlesByCategory } from "@/data/articles";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { ArticleCard } from "@/components/ArticleCard";
-import { AdSlot } from "@/components/AdSlot";
+import { NetworkBannerAd } from "@/components/NetworkBannerAd";
 import { JsonLd } from "@/components/JsonLd";
 
 export function generateStaticParams() {
@@ -111,9 +111,10 @@ export default async function CategoryPage({
         </div>
       </section>
 
-      {/* Category Page Advertisement */}
+      {/* Category Page Advertisement (728x90 Desktop / 320x50 Mobile) */}
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <AdSlot slotKey="categoryBanner" />
+        <NetworkBannerAd unitKey="unit728x90" className="hidden md:flex" />
+        <NetworkBannerAd unitKey="unit320x50" className="md:hidden" />
       </div>
 
       {/* Category Introduction */}

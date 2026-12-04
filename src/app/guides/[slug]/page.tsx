@@ -8,7 +8,9 @@ import { allArticles, getArticleBySlug, getRelatedArticles } from "@/data/articl
 import { getCategoryMap } from "@/data/categories";
 import { siteConfig } from "@/config/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { AdSlot } from "@/components/AdSlot";
+import { NetworkBannerAd } from "@/components/NetworkBannerAd";
+import { NativeBannerAd } from "@/components/NativeBannerAd";
+import { SmartlinkSponsoredBox } from "@/components/SmartlinkSponsoredBox";
 import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -190,9 +192,10 @@ export default async function ArticlePage({
               {article.introduction}
             </p>
 
-            {/* Article Advertisement Below Introduction */}
+            {/* Article Advertisement Below Introduction (468x60 Desktop / 320x50 Mobile) */}
             <div className="my-7">
-              <AdSlot slotKey="articleTop" />
+              <NetworkBannerAd unitKey="unit468x60" className="hidden sm:flex" />
+              <NetworkBannerAd unitKey="unit320x50" className="sm:hidden" />
             </div>
 
             {/* Table of Contents */}
@@ -293,10 +296,10 @@ export default async function ArticlePage({
                       ))}
                   </section>
 
-                  {/* Mid-Article Ad Placement after the first section */}
+                  {/* Mid-Article Ad Placement (300x250) after the first section */}
                   {index === 0 && (
                     <div className="my-8">
-                      <AdSlot slotKey="articleInContent" />
+                      <NetworkBannerAd unitKey="unit300x250" />
                     </div>
                   )}
                 </React.Fragment>
@@ -345,23 +348,27 @@ export default async function ArticlePage({
               definitions, and statutory requirements differ by country and insurer.
             </div>
 
-            {/* Article Advertisement Near End of Article */}
+            {/* Dedicated Native Banner Section Near End of Article */}
             <div className="mt-8">
-              <AdSlot slotKey="articleBottom" />
+              <NativeBannerAd />
             </div>
           </article>
 
           {/* Desktop Sidebar */}
           <aside className="lg:col-span-4 space-y-8">
             <div className="lg:sticky lg:top-24 space-y-6">
-              {/* Sidebar Ad Placement on Desktop */}
-              <div className="hidden lg:block">
-                <AdSlot slotKey="articleSidebar" />
+              {/* Sidebar Ad Placements on Desktop (160x600 Skyscraper & 160x300) */}
+              <div className="hidden lg:flex flex-col items-center gap-6">
+                <NetworkBannerAd unitKey="unit160x600" />
+                <NetworkBannerAd unitKey="unit160x300" />
               </div>
 
-              {/* Mobile Responsive Ad Placement */}
+              {/* Optional Sponsored Smartlink (renders only if enabled in adsConfig) */}
+              <SmartlinkSponsoredBox />
+
+              {/* Mobile Responsive Ad Placement (320x50) */}
               <div className="lg:hidden">
-                <AdSlot slotKey="mobileStickyOrInline" />
+                <NetworkBannerAd unitKey="unit320x50" />
               </div>
 
               {/* Category Hub Link Box */}
