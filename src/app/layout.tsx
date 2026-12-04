@@ -83,6 +83,18 @@ export default function RootLayout({
           async
           data-cfasync="false"
         />
+        <script
+          src="https://nap5k.com/tag.min.js"
+          data-zone="12422879"
+          async
+          data-cfasync="false"
+        />
+        <script
+          src="https://n6wxm.com/vignette.min.js"
+          data-zone="12422883"
+          async
+          data-cfasync="false"
+        />
       </head>
       <body className="min-h-full flex flex-col bg-white text-[#1e242b]">
         <JsonLd data={organizationJsonLd} />
