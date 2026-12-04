@@ -51,6 +51,9 @@ export const metadata: Metadata = {
   verification: {
     google: analyticsConfig.googleSiteVerification,
   },
+  other: {
+    monetag: "fe18b5b1a27fe845a2ea929524065b55",
+  },
 };
 
 export default function RootLayout({
