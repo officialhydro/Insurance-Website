@@ -51,9 +51,6 @@ export const metadata: Metadata = {
   verification: {
     google: analyticsConfig.googleSiteVerification,
   },
-  other: {
-    monetag: "fe18b5b1a27fe845a2ea929524065b55",
-  },
 };
 
 export default function RootLayout({
@@ -76,24 +73,6 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${plusJakartaSans.variable} h-full antialiased`}>
-      <head>
-        <script
-          src="https://quge5.com/88/tag.min.js"
-          data-zone="320601"
-          async
-          data-cfasync="false"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(s){s.dataset.zone='12422879',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`,
-          }}
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(s){s.dataset.zone='12422883',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`,
-          }}
-        />
-      </head>
       <body className="min-h-full flex flex-col bg-white text-[#1e242b]">
         <JsonLd data={organizationJsonLd} />
         <CookieConsentProvider>
